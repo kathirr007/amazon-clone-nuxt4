@@ -8,7 +8,7 @@
         <!-- Sidebar Content ends-->
         <!-- Main Content -->
         <b-col col xl="10" lg="9" md="8" sm="8" class="mx-auto">
-          <FeaturedProduct />
+          <!-- <FeaturedProduct /> -->
           <div class="mainResults">
             <ul class="s-result-list">
               <li class="s-result-item celwidget" v-for="product in products" :key="product._id">
@@ -131,8 +131,16 @@
 <script setup>
 definePageMeta({
   auth: false,
-  pageTransition: {
+  /* pageTransition: {
     name: (route) => !route.from ? 'slide-left' : 'slide-right'
+  } */
+ pageTransition: {
+    name: 'slide-right',
+    mode: 'out-in'
+  },
+  middleware (to, from) {
+    if (to.meta.pageTransition && typeof to.meta.pageTransition !== 'boolean')
+      to.meta.pageTransition.name = !from ? 'slide-left' : 'slide-right'
   }
 })
 
